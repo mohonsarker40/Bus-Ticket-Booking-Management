@@ -1,0 +1,19 @@
+# depslib dependency file v1.0
+1770292322 source:/home/mohon/Desktop/SD/BusTicketBookingManagement/bus.c
+	<stdio.h>
+	"bus.h"
+
+1770286066 /home/mohon/Desktop/SD/BusTicketBookingManagement/bus.h
+
+1770292250 source:/home/mohon/Desktop/SD/BusTicketBookingManagement/main.c
+	<stdio.h>
+	"bus.h"
+	"booking.h"
+	<stdlib.h>
+
+1770292518 source:/home/mohon/Desktop/SD/BusTicketBookingManagement/booking.c
+	<stdio.h>
+	"booking.h"
+
+1770286192 /home/mohon/Desktop/SD/BusTicketBookingManagement/booking.h
+
