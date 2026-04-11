@@ -2,9 +2,11 @@
 #include "bus.h"
 #include "booking.h"
 #include <stdlib.h>
+#include "auth.h"
 
 int main()
 {
+    loginOrRegister();
     int MyChoice;
 
     do{

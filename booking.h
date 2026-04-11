@@ -7,6 +7,11 @@ struct Booking {
     char passengerName[50];
     int seatNum;
 };
+
+
 void bookTicket();
 void viewBooking();
+
+
+
 #endif

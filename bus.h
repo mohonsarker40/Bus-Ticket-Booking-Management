@@ -7,6 +7,12 @@ struct Bus {
     char route[50];
     int totalSeat;
 };
+
+
 void addBus();
 void viewBus();
-#endif // BUS_H
+
+
+
+
+#endif
