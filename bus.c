@@ -1,8 +1,15 @@
 #include <stdio.h>
+#include <string.h>
 #include "bus.h"
 #include "booking.h"
+#include "auth.h"
 
 void addBus(){
+    if(strcmp(currentUserRole, "admin") != 0){
+        printf("Only admin can add bus!\n");
+        return;
+    }
+
     struct Bus b;
     FILE *fp = fopen("data/bus.dat", "ab+");
 
@@ -33,6 +40,12 @@ void addBus(){
     printf("Total Seat: ");
     scanf("%d", &b.totalSeat);
 
+    printf("Enter Departure Date (DD-MM-YYYY): ");
+    scanf("%s", b.departureDate);
+
+    printf("Enter Departure (HH:MM -24 hrs): ");
+    scanf("%s", b.departureTime);
+
     fwrite(&b, sizeof(b), 1, fp);
     fclose(fp);
 
@@ -41,6 +54,7 @@ void addBus(){
 
 
 void viewBus(){
+
     struct Bus b;
     struct Booking bk;
 
@@ -48,17 +62,25 @@ void viewBus(){
     FILE *bookFp = fopen("data/booking.dat", "rb");
 
     if(busFp == NULL){
-        printf("Bus not found\n");
+        printf("\nNo Bus Service Available!\n");
         return;
     }
 
-    printf("\n---Bus Lists---\n");
+    int found = 0;
+
+    printf("\n================= BUS LIST ==============================\n\n");
+
+    printf("%-5s %-12s %-40s %-15s %-10s\n",
+           "ID", "Name", "Route", "Seat Left", "Total");
+
+    printf("-----------------------------------------------------------------------------------------\n");
 
     while(fread(&b, sizeof(b), 1, busFp)){
 
+        found = 1;
+
         int booked = 0;
 
-        // count booked bus seats
         if(bookFp != NULL){
             rewind(bookFp);
             while(fread(&bk, sizeof(bk), 1, bookFp)){
@@ -70,12 +92,20 @@ void viewBus(){
 
         int remaining = b.totalSeat - booked;
 
-        printf("BusId: %d | Name: %s | Route: %s | Total: %d | Booked: %d | Remaining: %d\n",
-               b.busId, b.busName, b.route, b.totalSeat, booked, remaining);
+        printf("%-5d %-12s %-40s %-15d %-10d\n",
+               b.busId,
+               b.busName,
+               b.route,
+               remaining,
+               b.totalSeat);
     }
+
+    if(!found){
+        printf("\nNo Bus Service Available!\n");
+    }
+
+    printf("-----------------------------------------------------------------------------------------\n");
 
     fclose(busFp);
     if(bookFp != NULL) fclose(bookFp);
-
-    printf("\n==============================");
 }

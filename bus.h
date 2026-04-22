@@ -6,6 +6,9 @@ struct Bus {
     char busName[50];
     char route[50];
     int totalSeat;
+
+    char departureDate[20];
+    char departureTime[20];
 };
 
 
